@@ -1,3 +1,4 @@
+
 const display = document.getElementById("display");
 
 function appendValue(value) {
@@ -20,24 +21,29 @@ function calculate() {
   }
 }
 
-// ✅ Keyboard support
+// Keyboard support
 document.addEventListener("keydown", (event) => {
   const key = event.key;
 
-  if (!isNaN(key) || key === ".") {
-    // Numbers and decimal
+  if (key === "Enter") {
+    // Prevent Enter from activating the last focused button
+    event.preventDefault();
+    calculate();
+  } else if (!isNaN(key) && key !== " ") {
+    // Numbers
+    appendValue(key);
+  } else if (key === ".") {
+    // Decimal point
     appendValue(key);
   } else if (["+", "-", "*", "/"].includes(key)) {
-    // Operators
+    // Mathematical operators
     appendValue(key);
-  } else if (key === "Enter") {
-    // Enter = calculate
-    calculate();
   } else if (key === "Backspace") {
-    // Backspace = delete last
+    // Delete last character
+    event.preventDefault();
     deleteLast();
   } else if (key.toLowerCase() === "c") {
-    // Press 'c' to clear
+    // Clear display
     clearDisplay();
   }
 });
