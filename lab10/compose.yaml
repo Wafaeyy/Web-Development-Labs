@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://db:27017/library
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mongo:8
+    volumes: ["library-data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+volumes:
+  library-data:

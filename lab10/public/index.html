@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Library Manager</h1>
+  <p>CSE343 Lab 10 · Youssef Hafez (24P0177)</p>
+  <form id="form">
+    <input name="title" placeholder="Title" required>
+    <input name="author" placeholder="Author" required>
+    <select name="genre"><option>Fiction</option><option>Science</option><option>History</option><option>Technology</option></select>
+    <input name="year" type="number" min="1450" placeholder="Year" required>
+    <input name="totalCopies" type="number" min="1" placeholder="Copies" required>
+    <button id="save">Add book</button>
+    <button type="reset">Clear</button>
+  </form>
+  <input id="search" placeholder="Search titles">
+  <p id="message" role="alert"></p>
+  <table>
+    <thead><tr><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Available</th><th>Actions</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script src="app.js"></script>
+</body>
+</html>
